@@ -1,0 +1,228 @@
+﻿<Window x:Class="HospitalManagement.Pages.DoctorPageNew"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        Title="MainWindow" Height="700" Width="1100"  Loaded="Window_Loaded" ShowInTaskbar="False"   WindowStartupLocation="CenterScreen" WindowState="Normal"    ResizeMode="CanMinimize"  BorderThickness="3" BorderBrush="SteelBlue"  WindowStyle="None">
+    <Window.Resources>
+        <Storyboard x:Key="sbShowLeftMenu" >
+            <ThicknessAnimation Storyboard.TargetProperty="Margin" From="-250,0,0,0" To="0,0,0,0" DecelerationRatio=".9" Duration="0:0:1" />
+        </Storyboard>
+        <Storyboard x:Key="sbHideLeftMenu">
+            <ThicknessAnimation Storyboard.TargetProperty="Margin" From="0,0,0,0" To="-250,0,0,0" AccelerationRatio=".9" Duration="0:0:1" />
+        </Storyboard>
+
+
+        <Storyboard x:Key="expandStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"  To="0.55" Duration="0:0:0.2" />
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"  To="0.55" Duration="0:0:0.2" />
+        </Storyboard>
+        <!-- This storyboard will make the image revert to its original size -->
+        <Storyboard x:Key="shrinkStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"  To="0.5" Duration="0:0:0.2" />
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"    To="0.5" Duration="0:0:0.2" />
+        </Storyboard>
+
+        <Storyboard x:Key="expandStoryboardTextBlock">
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="0.9" Duration="0:0:0.2" />
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="0.9" Duration="0:0:0.2" />
+            <ThicknessAnimation Storyboard.TargetProperty="(TextBlock.Margin)"  To="15, -45, 0, 0"   Duration="0:0:0.2"  />
+        </Storyboard>
+        <!-- This storyboard will make the image revert to its original size -->
+        <Storyboard x:Key="shrinkStoryboardTextBlock">
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="0.8" Duration="0:0:0.2" />
+            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="0.8" Duration="0:0:0.2" />
+            <ThicknessAnimation Storyboard.TargetProperty="(TextBlock.Margin)"  To="15, -50, 0, 0"   Duration="0:0:0.2"  />
+        </Storyboard>
+
+
+        <Style TargetType="TextBlock" >
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkBlue"/>
+            <Setter Property="FontFamily" Value="Verdana"/>
+
+        </Style>
+        <Style TargetType="Label" >
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkBlue"/>
+            <Setter Property="FontFamily" Value="Verdana"/>
+
+        </Style>
+        <Style TargetType="GroupBox" >
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkBlue"/>
+            <Setter Property="FontFamily" Value="Verdana"/>
+
+        </Style>
+
+        <Style TargetType="TextBox" >
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="DarkBlue"/>
+            <Setter Property="FontFamily" Value="Verdana"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Gray"/>
+            <Setter Property="Height" Value="30"/>
+        </Style>
+
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="10*"></RowDefinition>
+            <RowDefinition Height="90*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0">
+            <Border.Effect>
+                <DropShadowEffect ShadowDepth="5" BlurRadius="30"  Opacity="1" Direction="270" />
+            </Border.Effect>
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,0.909" StartPoint="0.5,0.091">
+                    <GradientStop Color="DarkBlue" />
+                    <GradientStop Color="DarkBlue" Offset="1"/>
+                    <GradientStop Color="DeepSkyBlue" Offset="0.488"/>
+                </LinearGradientBrush>
+
+            </Border.Background>
+            <Grid >
+                <Button ToolTip="Close"  Style="{StaticResource RoundCorner}" Height="20" Width="20" Content="X" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" Background="Transparent"  Name="btnClose" Click="btnClose_Click">
+                </Button>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1">
+            <Border >
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="10" BlurRadius="30"  Opacity="1" Direction="270" />
+                </Border.Effect>
+                <Border.Background>
+
+                    <LinearGradientBrush EndPoint="0.5,0.909" StartPoint="0.5,0.091">
+                        <GradientStop Color="SteelBlue" />
+                        <GradientStop Color="SteelBlue" Offset="1"/>
+                        <GradientStop Color="DeepSkyBlue" Offset="0.488"/>
+                    </LinearGradientBrush>
+
+                </Border.Background>
+                <!--<StackPanel Orientation="Horizontal" Margin="100,0,0,0" VerticalAlignment="Top">-->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                        <ColumnDefinition Width="10*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Vertical" Grid.Column="0">
+                        <Image Margin="5,0,0,0" Stretch="Uniform"   x:Name="imgCheckup" Source="/Images/Checkup_New.ico"  Height="100"  MouseEnter="image_MouseEnter" MouseLeave="image_MouseLeave" PreviewMouseDown="imgCheckup_PreviewMouseDown" Cursor="Hand">
+                            <Image.RenderTransform>
+                                <!-- Initial values we're going to animate -->
+                                <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <TextBlock Margin="15, -50, 0, 0"  Text="Check Up" x:Name="txtCheckUp" VerticalAlignment="Top"  FontFamily="Verdana"  FontSize="9" Foreground="Black">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Grid.Column="1">
+                        <Image Margin="0,0,-40,0" x:Name="imgCaseHistory" Stretch="Fill" Source="/Images/CaseHistory.ico"  Height="100" MouseEnter="image_MouseEnter" MouseLeave="image_MouseLeave" PreviewMouseDown="imgCaseHistory_PreviewMouseDown" Cursor="Hand">
+                            <Image.RenderTransform>
+                                <!-- Initial values we're going to animate -->
+                                <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <TextBlock Margin="15,-50,0,0" Text="Case History" x:Name="txtCaseHistory" VerticalAlignment="Top"  FontFamily="Verdana"  FontSize="9" Foreground="Black">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Grid.Column="2">
+                        <Image Margin="-10,0,0,0" Name="imgProfile" Stretch="Fill"  Source="/Images/Profile.ico" Height="100" Width="150" UIElement.MouseEnter="image_MouseEnter" UIElement.MouseLeave="image_MouseLeave" PreviewMouseDown="imgProfile_PreviewMouseDown" Cursor="Hand">
+                            <Image.RenderTransform>
+                                <!-- Initial values we're going to animate -->
+                                <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <TextBlock Margin="15,-50,0,0" Text="Profile" Name="txtProfile" VerticalAlignment="Top"  FontFamily="Verdana"  FontSize="9" Foreground="Black">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Grid.Column="3" >
+                        <Image Margin="10,0,-38,0" Stretch="Fill" x:Name="imgAppointment"  Source="/Images/Appointment.ico"  Height="100" MouseEnter="image_MouseEnter" MouseLeave="image_MouseLeave" PreviewMouseDown="imgAppointment_PreviewMouseDown" Cursor="Hand">
+                            <Image.RenderTransform>
+                                <!-- Initial values we're going to animate -->
+                                <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <TextBlock Margin="15,-50,0,0" Text="Appointment" x:Name="txtAppointment" VerticalAlignment="Top"  FontFamily="Verdana"  FontSize="9" Foreground="Black">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Grid.Column="4" HorizontalAlignment="Center">
+                        <Image Margin="5,0,-32,0"  Stretch="Fill" x:Name="imgConsulationFee"  Source="/Images/PaymentConcession.ico"  Height="100" MouseEnter="image_MouseEnter" MouseLeave="image_MouseLeave" PreviewMouseDown="imgConsulationFee_PreviewMouseDown" Cursor="Hand">
+                            <Image.RenderTransform>
+                                <!-- Initial values we're going to animate -->
+                                <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <TextBlock Margin="15,-50,0,0" Text="Concession" x:Name="txtConsultationFee" VerticalAlignment="Top"  FontFamily="Verdana"  FontSize="9" Foreground="Black">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" Grid.Column="5">
+                        <Image Margin="5,0,-91,0" Stretch="Fill" Name="imgPayment"  Source="/Images/PaymentGateway_1.ico"  Height="100" UIElement.MouseEnter="image_MouseEnter" UIElement.MouseLeave="image_MouseLeave" PreviewMouseDown="imgPayment_PreviewMouseDown" Cursor="Hand">
+                            <Image.RenderTransform>
+                                <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <TextBlock Margin="15,-50,0,0" Text="Payment Gateway"  Name="txtPayment" FontSize="9" VerticalAlignment="Top"  FontFamily="Verdana" Foreground="Black">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8" />
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </StackPanel>
+
+
+                </Grid>
+
+                <!--</StackPanel>-->
+            </Border>
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="6*"></RowDefinition>
+                <RowDefinition Height="94*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Frame Name="headerFrame" Grid.Row="0" Height="40" NavigationUIVisibility="Hidden" VerticalAlignment="Top" HorizontalAlignment="Left">
+
+            </Frame>
+            <Frame Name="mainFrame" Grid.Row="1" Height="550"  VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,0,0,0" NavigationUIVisibility="Hidden">
+
+            </Frame>
+        </Grid>
+
+
+
+    </Grid>
+</Window>
